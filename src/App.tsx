@@ -8,6 +8,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import HomeScreen from './screens/HomeScreen';
 import LabelCaptureScreen from './screens/LabelCaptureScreen';
 import MedicationReviewScreen from './screens/MedicationReviewScreen';
+import CalendarScreen from './screens/CalendarScreen';
 import MedicationScheduleScreen from './screens/MedicationScheduleScreen';
 import DashboardScreen from './screens/DashboardScreen';
 import SettingsScreen from './screens/SettingsScreen';
@@ -28,6 +29,8 @@ const MainTabs = () => {
             iconName = 'home';
           } else if (route.name === 'Dashboard') {
             iconName = 'dashboard';
+          } else if (route.name === 'Calendar') {
+            iconName = 'calendar-today';  // NEW
           } else if (route.name === 'Settings') {
             iconName = 'settings';
           } else {
@@ -50,6 +53,11 @@ const MainTabs = () => {
         options={{title: 'Dashboard'}}
       />
       <Tab.Screen 
+        name="Calendar" 
+        component={CalendarScreen}
+        options={{title: 'Calendar'}}
+      />
+      <Tab.Screen 
         name="Settings" 
         component={SettingsScreen}
         options={{title: 'Settings'}}
@@ -57,6 +65,7 @@ const MainTabs = () => {
     </Tab.Navigator>
   );
 };
+
 
 const App = () => {
   return (
